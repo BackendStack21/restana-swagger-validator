@@ -1,4 +1,4 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 
 const chai = require('chai')
 const { expect } = chai
@@ -14,7 +14,7 @@ describe('SwaggerValidator - person-api', () => {
   const app = restana()
   const spec = require('./person-spec.json')
 
-  it('should init validator and register valid routes', (done) => {
+  it('should init validator and register valid routes', (t, done) => {
     SwaggerValidator(app, spec, {})
     personService(app)
 
