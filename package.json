@@ -4,7 +4,7 @@
   "description": "High performance Swagger/OpenAPI validator middleware for Restana",
   "main": "src/index.js",
   "scripts": {
-    "test": "npx nyc --check-coverage --lines 85 node ./node_modules/mocha/bin/mocha test/*.test.js",
+    "test": "node --test --test-concurrency=1 --test-force-exit --test-timeout=30000 --experimental-test-coverage --test-coverage-exclude='test/**' --test-coverage-lines=85 test/*.test.js",
     "format": "standard --fix"
   },
   "repository": {
@@ -37,8 +37,6 @@
     "body-parser": "^1.20.2",
     "chai": "^4.3.10",
     "express": "^4.18.2",
-    "mocha": "^10.2.0",
-    "nyc": "^15.1.0",
     "openapi-validator-middleware": "^3.2.6",
     "restana": "^4.9.7"
   }

@@ -1,4 +1,4 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 
 const chai = require('chai')
 const { expect } = chai
@@ -147,7 +147,7 @@ describe('SwaggerValidator - smoke', () => {
     }
   }
 
-  it('should fail on invalid spec', (done) => {
+  it('should fail on invalid spec', (t, done) => {
     try {
       SwaggerValidator(app, {}, {})
     } catch (err) {
@@ -156,7 +156,7 @@ describe('SwaggerValidator - smoke', () => {
     }
   })
 
-  it('should init validator and register valid routes', (done) => {
+  it('should init validator and register valid routes', (t, done) => {
     SwaggerValidator(app, spec, {})
     app.get('/test', (req, res) => {
       res.send({
@@ -180,7 +180,7 @@ describe('SwaggerValidator - smoke', () => {
     done()
   })
 
-  it('should fail on route with missing definition', (done) => {
+  it('should fail on route with missing definition', (t, done) => {
     try {
       app.get('/undefined-spec-endpoint', (req, res) => {
         res.send(200)
